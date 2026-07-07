@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Set Up 2FA{% endblock %}
+{% block content %}
+<h1>Set up two-factor authentication</h1>
+<p style="text-align:center; color:#6b7280; font-size:14px; margin-top:-16px;">
+    Scan this QR code with Google Authenticator, Authy, or a similar app.
+</p>
+
+<div class="qr-box">
+    <img src="data:image/png;base64,{{ qr_b64 }}" alt="2FA QR code" width="200" height="200">
+</div>
+
+<p style="font-size:13px; color:#6b7280; text-align:center;">Or enter this code manually:</p>
+<div style="text-align:center;">
+    <span class="secret-code">{{ secret }}</span>
+</div>
+
+<form method="POST" action="{{ url_for('setup_2fa') }}">
+    <label for="code">Enter the 6-digit code to confirm</label>
+    <input type="text" id="code" name="code" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required autofocus>
+    <button type="submit">Confirm &amp; Enable 2FA</button>
+</form>
+<div class="link-row"><a href="{{ url_for('dashboard') }}">Cancel</a></div>
+{% endblock %}

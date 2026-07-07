@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Verify Code{% endblock %}
+{% block content %}
+<h1>Enter your 2FA code</h1>
+<form method="POST" action="{{ url_for('verify_2fa') }}">
+    <label for="code">6-digit code from your authenticator app</label>
+    <input type="text" id="code" name="code" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required autofocus>
+
+    <button type="submit">Verify</button>
+</form>
+{% endblock %}

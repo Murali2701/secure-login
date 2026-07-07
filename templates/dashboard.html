@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome!</h1>
+<p style="text-align:center; color:#6b7280; margin-top:-16px;">{{ user.email }}</p>
+
+<div class="row-between">
+    <span>Two-Factor Authentication</span>
+    {% if user.totp_enabled %}
+        <span class="badge badge-on">Enabled</span>
+    {% else %}
+        <span class="badge badge-off">Disabled</span>
+    {% endif %}
+</div>
+
+{% if user.totp_enabled %}
+    <form method="POST" action="{{ url_for('disable_2fa') }}">
+        <button type="submit" class="btn-danger">Disable 2FA</button>
+    </form>
+{% else %}
+    <a href="{{ url_for('setup_2fa') }}" class="btn btn-secondary">Enable 2FA</a>
+{% endif %}
+
+<div class="spacer"></div>
+<a href="{{ url_for('logout') }}" class="btn">Log Out</a>
+{% endblock %}
